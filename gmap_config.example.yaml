@@ -1,0 +1,28 @@
+# Google Maps scraper config. Copy to gmap_config.yaml and edit.
+
+queries:
+  - "coffee shop in San Francisco"
+  - "ramen in Tokyo Shibuya"
+
+# Per-query cap on listings.
+max_results: 50
+
+# Google Maps UI language (hl=). en, zh-CN, ja, ...
+language: en
+
+# Set false to watch the browser; true for headless runs.
+headless: false
+
+# --- Reviews ---
+get_reviews: false              # set true to scrape reviews for each place
+max_reviews_per_place: 30       # cap per listing (Maps lazy-loads, more = slower)
+
+# Random sleep ranges (seconds) — keep these to avoid rate-limiting.
+load_more_pause: [1.5, 3.0]   # between feed scroll rounds
+detail_pause:    [1.0, 2.5]   # between opening detail panels
+review_pause:    [0.8, 1.5]   # between review scroll rounds
+
+# Hard ceiling on feed scroll rounds (safety net).
+scroll_max_rounds: 40
+
+output_dir: output

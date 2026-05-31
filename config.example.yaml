@@ -1,0 +1,47 @@
+# ─── XHS 本地抓取配置 ────────────────────────────────────────────────
+# 用法:
+#   1. cp config.example.yaml config.yaml
+#   2. 把下面的 cookies 字段填上你浏览器里的 cookie
+#   3. 改 search_queries 列表为你要分析的关键词
+#   4. python main.py
+# ─────────────────────────────────────────────────────────────────────
+
+# 从浏览器复制的整段 XHS cookie
+# 取法:登录 https://www.xiaohongshu.com → DevTools (F12) → Network →
+# 随便点一个 edith.xiaohongshu.com 的请求 → Request Headers 里的 cookie 整行复制
+cookies: "ets=xxx; a1=xxx; web_session=xxx; ..."
+
+# 运行模式:search / user_notes / note_detail / user_info / explore_html / search_then_html
+# explore_html       = 走公开网页抓正文,无需 cookie/签名,风险最低,
+#                       但 start_urls 里必须是带 xsec_token 的分享链接,且不抓评论。
+# search_then_html   = 先用签名 API 按关键词搜索拿 (note_id, xsec_token),
+#                       再走 explore_html 通道抓正文。需要 cookie,但正文抓取
+#                       这一段零账号风险,适合"只有关键词"的场景。
+mode: search
+
+# ── 搜索模式参数 (mode=search) ──
+search_queries:
+  - 美食探店
+  - 上海周末
+
+# 排序: 0=综合 1=最新 2=最热
+sort_type: 0
+# 笔记类型: 0=全部 1=视频 2=图文
+note_type: 0
+
+# ── 通用参数 ──
+# 每个关键词/用户最多抓多少条
+max_results: 50
+# 是否同时抓评论(显著变慢)
+get_comments: false
+
+# ── 用户/笔记模式参数 (mode=user_notes/note_detail/user_info) ──
+start_urls:
+  - https://www.xiaohongshu.com/user/profile/xxxxxxxxxxxx
+  # - https://www.xiaohongshu.com/explore/xxxxxxxxxxxxxxxxxxxxxxxx?xsec_token=xxx
+
+# ── 代理(可选) ──
+# 如果你不在家里电脑跑、需要走代理,填这里。格式:
+#   http://user:pass@host:port
+# 留空 = 直连
+proxy: ""
